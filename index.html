@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ef"><title>Passaport · El duel viatger</title>
+<link rel="icon" href="passport.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></symbol>
+<symbol id="duel" viewBox="0 0 24 24"><path d="M4 20v-7h4v7Zm6 0V4h4v16Zm6 0V9h4v11Z"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v5c0 4-2 6-5 6s-5-2-5-6ZM7 5H3v2c0 3 2 4 5 4m9-6h4v2c0 3-2 4-5 4m-4 3v5m-4 2h8m-7-2h6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m22 2-1 5-6.5 5.3 1 8.3-2.2 1.4-3.1-7.5-4.9 3.3-.1 2.8-1.6.9-.9-4-3.7-1.7 1.2-1.4 2.8.6 4.1-4.2L1.7 6.7 4 4.9l8.4 2.5L19 2.3Z"/></symbol>
+</defs></svg>
+<header><div class="top wrap">
+<a class="brand" href="#duel" aria-label="Passaport, inici"><img src="passport.svg" width="38" height="45" alt="">Passaport<span>.</span></a>
+<nav aria-label="Vistes"><a id="nav-duel" href="#duel"><svg><use href="#duel"/></svg>El duel</a><a id="nav-map" href="#mapa"><svg><use href="#globe"/></svg>Mapamundi</a></nav>
+</div></header>
+<main class="wrap"><div id="error" role="alert" hidden></div>
+<section id="score-view">
+<div class="title-row"><h1>El duel viatger<span>.</span></h1><div class="status" id="status"><svg><use href="#cup"/></svg><b id="leader">…</b></div></div>
+<div class="players" id="players"></div>
+<section class="collection"><div class="collection-head"><h2>Països visitats<span>.</span></h2><span id="unique"></span></div>
+<div id="filters" class="filters" aria-label="Filtra els països"></div>
+<ul id="country-list" class="country-list"></ul></section>
+</section>
+<section id="map-view" hidden><div class="title-row"><h1>Mapamundi<span>.</span></h1></div>
+<div class="map-box"><div class="legend"><span><i class="dot roger"></i>Roger</span><span><i class="dot sergi"></i>Sergi</span><span><i class="dot both"></i>Tots dos</span></div>
+<div class="map-canvas"><svg id="map" viewBox="0 0 1000 425" role="img" aria-label="Mapamundi dels països visitats"><defs><pattern id="stripes" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(35)"><rect width="4" height="4" fill="#fd9c60"/><rect width="2" height="4" fill="#8969d3"/></pattern></defs><g id="land"></g></svg></div>
+<div class="map-bottom"><span id="map-info" aria-live="polite">Selecciona un país al mapa</span><div class="zoom"><button id="minus" aria-label="Allunya el mapa">−</button><button id="reset" aria-label="Restableix el mapa">1×</button><button id="plusmap" aria-label="Apropa el mapa">+</button></div></div></div></section>
+</main>
+<dialog id="picker"><div class="dialog-head"><h2>Afegir un país<span>.</span></h2><button class="icon-btn" id="cancel" aria-label="Tanca"><svg><use href="#close"/></svg></button></div>
+<p class="who" id="who"></p><label class="search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="Cerca un país…" aria-label="Cerca un país" autocomplete="off"></label>
+<div id="choices" class="choices"></div><div class="dialog-foot"><span id="selection" aria-live="polite"></span><button id="confirm" class="solid" disabled>Confirmar a GitHub ↗</button></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="shared.js" defer></script><script src="app.js" defer></script></body></html>
